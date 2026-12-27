@@ -1,140 +1,126 @@
 <!DOCTYPE html>
-<html lang="en" class="theme-serene-dawn">
+<html lang="en" class="theme-quiet-night">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dimitar Panev - Projects</title>
+    <title>dpanev — projects</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <header id="main-header">
         <div class="header-inner">
-            <button id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span aria-hidden="true"></span>
-                <span aria-hidden="true"></span>
-                <span aria-hidden="true"></span>
-            </button>
+            <a href="index.html" class="site-brand">dpanev<span>:~$</span></a>
+            <button id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">menu</button>
             <nav id="main-nav">
                 <ul>
-                    <li><a href="index.html">Contact</a></li>
-                    <li><a href="experience.html">Experience</a></li>
-                    <li><a href="education.html">Education</a></li>
-                    <li><a href="languages.html">Languages</a></li>
-                    <li><a href="projects.html" class="active">Projects</a></li>
-                    <li><a href="skills.html">Skills</a></li>
-                    <li><a href="certificates.html">Certificates</a></li>
+                    <li><a href="index.html">contact</a></li>
+                    <li><a href="projects.html" class="active">projects</a></li>
+                    <li><a href="experience.html">experience</a></li>
+                    <li><a href="skills.html">skills</a></li>
+                    <li><a href="education.html">education</a></li>
+                    <li><a href="certificates.html">certs</a></li>
+                    <li><a href="languages.html">langs</a></li>
                 </ul>
             </nav>
-            <button id="theme-switcher" aria-label="Toggle theme">
-                <div class="theme-switcher-icon">
-                    <i class="fas fa-sun sun-icon"></i>
-                    <i class="fas fa-moon moon-icon"></i>
-                </div>
-            </button>
+            <button id="theme-switcher" aria-label="Switch theme">light</button>
         </div>
     </header>
 
     <main class="container">
         <div class="page-header">
-            <p class="page-eyebrow">Selected Work</p>
-            <h1>Projects</h1>
-            <p class="projects-intro">Practical infrastructure, DevOps automation, and self-hosted builds focused on reliability, security, and clean execution.</p>
+            <h1>ls -la ~/projects</h1>
+            <p class="projects-intro">Infrastructure, DevOps automation, and self-hosted builds.</p>
         </div>
 
         <div class="projects-grid">
             <article class="project-card project-card--featured">
                 <div class="project-card-body">
-                    <div class="project-meta">
-                        <p class="project-kicker">Featured · SAP Mentorship Program</p>
-                        <span class="project-status">Active</span>
-                    </div>
-                    <h2>Automated Backup Verifier</h2>
-                    <p class="project-summary">A Kubernetes-native automated backup verification tool built around the principle that an untested backup is not a backup. Every night it checks freshness (RPO), verifies cryptographic integrity, restores snapshots and PostgreSQL dumps into an isolated ephemeral sandbox, validates real files and table row counts, measures recovery time (RTO), and exports observability metrics.</p>
+                    <p class="project-kicker">// featured · sap mentorship program</p>
+                    <h2>backup-verifier</h2>
+                    <p class="project-summary">Kubernetes-native automated backup verification tool. Runs nightly to verify backup freshness (RPO), cryptographic integrity, sandbox restores, real file &amp; PostgreSQL row-count validation, recovery speed (RTO), and observability metrics.</p>
                     <ul class="project-tags">
-                        <li>Python 3.12</li>
-                        <li>Kubernetes</li>
-                        <li>Helm</li>
-                        <li>ArgoCD</li>
-                        <li>Sealed Secrets</li>
-                        <li>PostgreSQL</li>
-                        <li>Restic</li>
-                        <li>Prometheus &amp; Grafana</li>
-                        <li>GitHub Actions</li>
+                        <li>python 3.12</li>
+                        <li>kubernetes</li>
+                        <li>helm</li>
+                        <li>argocd</li>
+                        <li>sealed-secrets</li>
+                        <li>postgresql</li>
+                        <li>restic</li>
+                        <li>prometheus</li>
+                        <li>grafana</li>
+                        <li>github-actions</li>
                     </ul>
                     <ul class="project-points">
-                        <li>7-step verification pipeline supporting both encrypted <strong>Restic</strong> repositories (read-only <code>--no-lock</code> mounts) and <strong>PostgreSQL</strong> dumps (<code>.dump</code>, <code>.sql</code>, <code>.sql.gz</code>) with SQL-safe row-count validation via an ephemeral K8s native Postgres sidecar.</li>
-                        <li>Hardened Helm chart (<code>readOnlyRootFilesystem: true</code>, dropped Linux capabilities, ephemeral <code>emptyDir</code>) deployed declaratively via <strong>ArgoCD</strong> GitOps with <code>selfHeal</code>, <code>prune</code>, and encrypted <strong>Sealed Secrets</strong>.</li>
-                        <li>Full observability stack exporting status, RPO, RTO, and dead-man's-switch timestamps to <strong>Prometheus Pushgateway</strong>, visualized in <strong>Grafana</strong> with <strong>Alertmanager</strong> failure alerting and 30 automated <code>pytest</code> tests in CI.</li>
+                        <li>7-step pipeline for encrypted <strong>Restic</strong> repos (read-only <code>--no-lock</code> mounts) and <strong>PostgreSQL</strong> dumps (<code>.dump</code>, <code>.sql</code>, <code>.sql.gz</code>) with SQL-safe row-count checks via a K8s native Postgres sidecar.</li>
+                        <li>Hardened Helm chart (<code>readOnlyRootFilesystem: true</code>, dropped capabilities, ephemeral <code>emptyDir</code>) managed declaratively via <strong>ArgoCD</strong> (<code>selfHeal</code> + <code>prune</code>) and <strong>Sealed Secrets</strong>.</li>
+                        <li>Pushes status, RPO, RTO, and dead-man's-switch timestamps to <strong>Pushgateway</strong> → <strong>Prometheus</strong> → <strong>Grafana</strong> &amp; <strong>Alertmanager</strong>; verified with 30 <code>pytest</code> unit tests in CI.</li>
                     </ul>
                     <div class="project-links">
-                        <a href="https://github.com/dimitar-panev/backup-verifier" target="_blank" rel="noopener noreferrer">View Repository</a>
+                        <a href="https://github.com/dimitar-panev/backup-verifier" target="_blank" rel="noopener noreferrer">github.com/dimitar-panev/backup-verifier</a>
                     </div>
                 </div>
             </article>
 
             <article class="project-card">
                 <div class="project-card-body">
-                    <p class="project-kicker">Homelab</p>
-                    <h2>DP Homelab</h2>
-                    <p class="project-summary">A modular, self-hosted homelab infrastructure deployed on an Ubuntu virtual machine via Proxmox, organizing Docker Compose stacks and core network services cleanly.</p>
+                    <p class="project-kicker">// homelab</p>
+                    <h2>dp-homelab</h2>
+                    <p class="project-summary">Modular self-hosted homelab running on an Ubuntu VM via Proxmox with isolated Docker Compose service stacks.</p>
                     <ul class="project-tags">
-                        <li>Docker</li>
-                        <li>Proxmox</li>
-                        <li>Ubuntu VM</li>
-                        <li>Self-Hosted</li>
+                        <li>docker</li>
+                        <li>proxmox</li>
+                        <li>ubuntu</li>
+                        <li>self-hosted</li>
                     </ul>
                     <ul class="project-points">
-                        <li>Modular Docker design with each service isolated in its own directory.</li>
-                        <li>Security-first configuration, secrets separation, and persistent state management.</li>
+                        <li>Each service isolated in its own directory for clean maintenance.</li>
+                        <li>Security-first defaults, secrets separation, and persistent state volumes.</li>
                     </ul>
                     <div class="project-links">
-                        <a href="https://github.com/dimitar-panev/dp-homelab" target="_blank" rel="noopener noreferrer">View Repository</a>
+                        <a href="https://github.com/dimitar-panev/dp-homelab" target="_blank" rel="noopener noreferrer">github.com/dimitar-panev/dp-homelab</a>
                     </div>
                 </div>
             </article>
 
             <article class="project-card">
                 <div class="project-card-body">
-                    <p class="project-kicker">Tech Blog</p>
-                    <h2>DP Tech Blog</h2>
-                    <p class="project-summary">A minimalist static technology blog built with Hugo and the Risotto theme covering hardware, laptops, mobile tech, software, and photography.</p>
+                    <p class="project-kicker">// tech blog</p>
+                    <h2>hugo-dptech</h2>
+                    <p class="project-summary">Minimalist static tech blog built with Hugo and the Risotto base16-dark theme covering hardware, laptops, software, and photography.</p>
                     <ul class="project-tags">
-                        <li>Hugo</li>
-                        <li>Markdown</li>
-                        <li>TOML</li>
-                        <li>GitHub Pages</li>
+                        <li>hugo</li>
+                        <li>markdown</li>
+                        <li>toml</li>
+                        <li>github-pages</li>
                     </ul>
                     <ul class="project-points">
-                        <li>Built with Hugo Extended and the Risotto base16-dark theme.</li>
-                        <li>Deployed automatically to GitHub Pages via GitHub Actions CI/CD.</li>
+                        <li>Built with Hugo Extended and the Risotto terminal-inspired theme.</li>
+                        <li>Automated builds and GitHub Pages deployments via GitHub Actions.</li>
                     </ul>
                     <div class="project-links">
-                        <a href="https://github.com/dimitar-panev/hugo-dptech" target="_blank" rel="noopener noreferrer">View Repository</a>
+                        <a href="https://github.com/dimitar-panev/hugo-dptech" target="_blank" rel="noopener noreferrer">github.com/dimitar-panev/hugo-dptech</a>
                     </div>
                 </div>
             </article>
 
             <article class="project-card">
                 <div class="project-card-body">
-                    <p class="project-kicker">Web Design</p>
-                    <h2>Portfolio Website</h2>
-                    <p class="project-summary">This live portfolio website, designed with a calm minimal aesthetic, light/dark theme switching, and clean responsive typography.</p>
+                    <p class="project-kicker">// web</p>
+                    <h2>portfolio</h2>
+                    <p class="project-summary">Zero-framework static portfolio designed as a minimal terminal interface with dark/light themes.</p>
                     <ul class="project-tags">
-                        <li>HTML5</li>
-                        <li>CSS3</li>
-                        <li>JavaScript</li>
-                        <li>Minimal UI</li>
+                        <li>html</li>
+                        <li>css</li>
+                        <li>javascript</li>
                     </ul>
                     <ul class="project-points">
-                        <li>Zero-framework static architecture with custom CSS variables for Serene Dawn &amp; Quiet Night themes.</li>
-                        <li>Continuously updated alongside new engineering projects and certifications.</li>
+                        <li>Plain HTML, CSS, and vanilla JS—no build tools or frameworks.</li>
                     </ul>
                     <div class="project-links">
-                        <a href="index.html">View Home</a>
+                        <a href="index.html">./index.html</a>
                     </div>
                 </div>
             </article>
