@@ -12,33 +12,38 @@
 
 <body>
     <header id="main-header">
-        <button id="mobile-menu-toggle" aria-label="Toggle navigation menu">
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-        </button>
-        <nav id="main-nav">
-            <ul>
-                <li><a href="index.html">Contact</a></li>
-                <li><a href="experience.html">Experience</a></li>
-                <li><a href="education.html">Education</a></li>
-                <li><a href="languages.html">Languages</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="skills.html" class="active">Skills</a></li>
-                <li><a href="certificates.html">Certificates</a></li>
-            </ul>
-        </nav>
-        <button id="theme-switcher" aria-label="Toggle theme">
-            <div class="theme-switcher-icon">
-                <i class="fas fa-sun sun-icon"></i>
-                <i class="fas fa-moon moon-icon"></i>
-            </div>
-        </button>
+        <div class="header-inner">
+            <button id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="index.html">Contact</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li><a href="education.html">Education</a></li>
+                    <li><a href="languages.html">Languages</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="skills.html" class="active">Skills</a></li>
+                    <li><a href="certificates.html">Certificates</a></li>
+                </ul>
+            </nav>
+            <button id="theme-switcher" aria-label="Toggle theme">
+                <div class="theme-switcher-icon">
+                    <i class="fas fa-sun sun-icon"></i>
+                    <i class="fas fa-moon moon-icon"></i>
+                </div>
+            </button>
+        </div>
     </header>
 
     <main class="container">
-        <h1>Skills</h1>
-        <p class="skills-intro">A focused snapshot of the technologies, platforms, and strengths I use across infrastructure, support, and automation work.</p>
+        <div class="page-header">
+            <p class="page-eyebrow">Capabilities</p>
+            <h1>Skills</h1>
+            <p class="skills-intro">A focused snapshot of the technologies, platforms, and strengths I use across networking, DevOps, and systems work.</p>
+        </div>
 
         <div class="skills-grid">
             <section class="skill-category">
@@ -57,40 +62,43 @@
             </section>
 
             <section class="skill-category">
+                <h2>DevOps, Cloud Native &amp; Automation</h2>
+                <ul class="skills-list">
+                    <li>Kubernetes &amp; Helm Charts</li>
+                    <li>ArgoCD (GitOps) &amp; Sealed Secrets</li>
+                    <li>Docker &amp; Containerization</li>
+                    <li>Prometheus, Pushgateway &amp; Grafana</li>
+                    <li>Alertmanager &amp; Observability</li>
+                    <li>GitHub Actions CI/CD</li>
+                    <li>Python Automation &amp; CLI Tools</li>
+                    <li>PostgreSQL &amp; Restic Backups</li>
+                    <li>Linux Administration &amp; Bash Scripting</li>
+                    <li>Git, YAML &amp; Infrastructure as Code</li>
+                </ul>
+            </section>
+
+            <section class="skill-category">
                 <h2>Technical Support &amp; Administration</h2>
                 <ul class="skills-list">
                     <li>Hardware Troubleshooting (Desktops, Laptops, Peripherals)</li>
                     <li>Software Diagnostics &amp; Resolution</li>
-                    <li>Windows Active Directory Management</li>
-                    <li>Virtual Machine Management</li>
-                    <li>Incident Logging &amp; Support Ticket Management</li>
-                    <li>Technical Documentation &amp; Knowledge Base Development</li>
+                    <li>Windows Active Directory &amp; Server</li>
+                    <li>Virtual Machine Management (Proxmox)</li>
+                    <li>macOS Support &amp; Configuration</li>
+                    <li>Incident Logging &amp; Ticketing Systems</li>
+                    <li>Technical Documentation &amp; Knowledge Bases</li>
                     <li>End-User Training &amp; Support</li>
                 </ul>
             </section>
 
             <section class="skill-category">
-                <h2>Systems &amp; Automation</h2>
+                <h2>Programming &amp; Web</h2>
                 <ul class="skills-list">
-                    <li>Windows (Desktop &amp; Server)</li>
-                    <li>Linux (Administration &amp; Troubleshooting)</li>
-                    <li>Docker &amp; Containerization</li>
-                    <li>Bash Scripting</li>
-                    <li>Git Version Control</li>
-                    <li>Infrastructure as Code</li>
-                    <li>YAML Configuration</li>
-                    <li>Python Programming</li>
-                    <li>Microsoft Azure Basics</li>
-                    <li>macOS (Support &amp; Configuration)</li>
-                </ul>
-            </section>
-
-            <section class="skill-category">
-                <h2>Programming &amp; Web Development</h2>
-                <ul class="skills-list">
+                    <li>Python (Typer, Pydantic, pytest)</li>
                     <li>C# Programming (Intermediate)</li>
                     <li>JavaScript, HTML5, CSS3</li>
-                    <li>Web Development &amp; Design</li>
+                    <li>Static Sites (Hugo, GitHub Pages)</li>
+                    <li>Microsoft Azure Basics</li>
                 </ul>
             </section>
 
@@ -101,21 +109,19 @@
                     <li>Complex Concept Simplification</li>
                     <li>Active Listening &amp; Needs Assessment</li>
                     <li>Problem-Solving &amp; Critical Thinking</li>
-                    <li>Customer Service Excellence</li>
                     <li>Cross-Team Collaboration</li>
                     <li>Multitasking &amp; Prioritization</li>
-                    <li>Work Under Pressure</li>
-                    <li>Time Management</li>
+                    <li>Work Under Pressure &amp; Time Management</li>
                 </ul>
             </section>
 
             <section class="skill-category">
                 <h2>Software &amp; Tools</h2>
                 <ul class="skills-list">
-                    <li>Adobe Photoshop</li>
+                    <li>k9s &amp; kubectl</li>
                     <li>MikroTik Winbox</li>
                     <li>Network Monitoring Tools</li>
-                    <li>Ticketing Systems</li>
+                    <li>Adobe Photoshop</li>
                     <li>Microsoft Office Suite</li>
                 </ul>
             </section>

@@ -12,64 +12,75 @@
 
 <body>
     <header id="main-header">
-        <button id="mobile-menu-toggle" aria-label="Toggle navigation menu">
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-        </button>
-        <nav id="main-nav">
-            <ul>
-                <li><a href="index.html">Contact</a></li>
-                <li><a href="experience.html">Experience</a></li>
-                <li><a href="education.html">Education</a></li>
-                <li><a href="languages.html">Languages</a></li>
-                <li><a href="projects.html" class="active">Projects</a></li>
-                <li><a href="skills.html">Skills</a></li>
-                <li><a href="certificates.html">Certificates</a></li>
-            </ul>
-        </nav>
-        <button id="theme-switcher" aria-label="Toggle theme">
-            <div class="theme-switcher-icon">
-                <i class="fas fa-sun sun-icon"></i>
-                <i class="fas fa-moon moon-icon"></i>
-            </div>
-        </button>
+        <div class="header-inner">
+            <button id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="index.html">Contact</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li><a href="education.html">Education</a></li>
+                    <li><a href="languages.html">Languages</a></li>
+                    <li><a href="projects.html" class="active">Projects</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="certificates.html">Certificates</a></li>
+                </ul>
+            </nav>
+            <button id="theme-switcher" aria-label="Toggle theme">
+                <div class="theme-switcher-icon">
+                    <i class="fas fa-sun sun-icon"></i>
+                    <i class="fas fa-moon moon-icon"></i>
+                </div>
+            </button>
+        </div>
     </header>
 
     <main class="container">
-        <h1>Projects</h1>
-        <p class="projects-intro">Selected work, experiments, and practical builds that reflect my focus on infrastructure, support, and clean technical execution.</p>
+        <div class="page-header">
+            <p class="page-eyebrow">Selected Work</p>
+            <h1>Projects</h1>
+            <p class="projects-intro">Practical infrastructure, DevOps automation, and self-hosted builds focused on reliability, security, and clean execution.</p>
+        </div>
 
         <div class="projects-grid">
-            <article class="project-card">
-                <div class="project-card-bar"></div>
+            <article class="project-card project-card--featured">
                 <div class="project-card-body">
-                    <p class="project-kicker">Tech Blog</p>
-                    <h2>DP Tech Blog</h2>
-                    <p class="project-summary">A minimalist, static technology blog built with Hugo and the Risotto theme. It focuses on phones, PCs and laptops, hardware and software, photography, and technology overall.</p>
+                    <div class="project-meta">
+                        <p class="project-kicker">Featured · SAP Mentorship Program</p>
+                        <span class="project-status">Active</span>
+                    </div>
+                    <h2>Automated Backup Verifier</h2>
+                    <p class="project-summary">A Kubernetes-native automated backup verification tool built around the principle that an untested backup is not a backup. Every night it checks freshness (RPO), verifies cryptographic integrity, restores snapshots and PostgreSQL dumps into an isolated ephemeral sandbox, validates real files and table row counts, measures recovery time (RTO), and exports observability metrics.</p>
                     <ul class="project-tags">
-                        <li>Hugo</li>
-                        <li>Markdown</li>
-                        <li>TOML</li>
-                        <li>GitHub Pages</li>
+                        <li>Python 3.12</li>
+                        <li>Kubernetes</li>
+                        <li>Helm</li>
+                        <li>ArgoCD</li>
+                        <li>Sealed Secrets</li>
+                        <li>PostgreSQL</li>
+                        <li>Restic</li>
+                        <li>Prometheus &amp; Grafana</li>
+                        <li>GitHub Actions</li>
                     </ul>
                     <ul class="project-points">
-                        <li>Built with Hugo Extended and the Risotto base16-dark theme.</li>
-                        <li>Deployed automatically to GitHub Pages through GitHub Actions CI/CD.</li>
-                        <li>Repo: <a href="https://github.com/dimitar-panev/hugo-dptech" target="_blank" rel="noopener noreferrer">github.com/dimitar-panev/hugo-dptech</a></li>
+                        <li>7-step verification pipeline supporting both encrypted <strong>Restic</strong> repositories (read-only <code>--no-lock</code> mounts) and <strong>PostgreSQL</strong> dumps (<code>.dump</code>, <code>.sql</code>, <code>.sql.gz</code>) with SQL-safe row-count validation via an ephemeral K8s native Postgres sidecar.</li>
+                        <li>Hardened Helm chart (<code>readOnlyRootFilesystem: true</code>, dropped Linux capabilities, ephemeral <code>emptyDir</code>) deployed declaratively via <strong>ArgoCD</strong> GitOps with <code>selfHeal</code>, <code>prune</code>, and encrypted <strong>Sealed Secrets</strong>.</li>
+                        <li>Full observability stack exporting status, RPO, RTO, and dead-man's-switch timestamps to <strong>Prometheus Pushgateway</strong>, visualized in <strong>Grafana</strong> with <strong>Alertmanager</strong> failure alerting and 30 automated <code>pytest</code> tests in CI.</li>
                     </ul>
                     <div class="project-links">
-                        <a href="https://github.com/dimitar-panev/hugo-dptech" target="_blank" rel="noopener noreferrer">View Repository</a>
+                        <a href="https://github.com/dimitar-panev/backup-verifier" target="_blank" rel="noopener noreferrer">View Repository</a>
                     </div>
                 </div>
             </article>
 
             <article class="project-card">
-                <div class="project-card-bar"></div>
                 <div class="project-card-body">
                     <p class="project-kicker">Homelab</p>
                     <h2>DP Homelab</h2>
-                    <p class="project-summary">A modular, self-hosted homelab infrastructure deployed on an Ubuntu virtual machine via Proxmox. It contains Docker Compose configurations and deployment structures for core network services.</p>
+                    <p class="project-summary">A modular, self-hosted homelab infrastructure deployed on an Ubuntu virtual machine via Proxmox, organizing Docker Compose stacks and core network services cleanly.</p>
                     <ul class="project-tags">
                         <li>Docker</li>
                         <li>Proxmox</li>
@@ -77,9 +88,8 @@
                         <li>Self-Hosted</li>
                     </ul>
                     <ul class="project-points">
-                        <li>Uses a modular Docker design with each service isolated in its own directory.</li>
-                        <li>Focuses on security-first configuration, secrets handling, and persistent state management.</li>
-                        <li>Repo: <a href="https://github.com/dimitar-panev/dp-homelab" target="_blank" rel="noopener noreferrer">github.com/dimitar-panev/dp-homelab</a></li>
+                        <li>Modular Docker design with each service isolated in its own directory.</li>
+                        <li>Security-first configuration, secrets separation, and persistent state management.</li>
                     </ul>
                     <div class="project-links">
                         <a href="https://github.com/dimitar-panev/dp-homelab" target="_blank" rel="noopener noreferrer">View Repository</a>
@@ -88,24 +98,43 @@
             </article>
 
             <article class="project-card">
-                <div class="project-card-bar"></div>
                 <div class="project-card-body">
-                    <p class="project-kicker">Active Work</p>
-                    <h2>Portfolio Website</h2>
-                    <p class="project-summary">This site is the live portfolio itself, and I’m actively refining the design, content, and presentation as I build it out.</p>
+                    <p class="project-kicker">Tech Blog</p>
+                    <h2>DP Tech Blog</h2>
+                    <p class="project-summary">A minimalist static technology blog built with Hugo and the Risotto theme covering hardware, laptops, mobile tech, software, and photography.</p>
                     <ul class="project-tags">
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                        <li>UI Design</li>
+                        <li>Hugo</li>
+                        <li>Markdown</li>
+                        <li>TOML</li>
+                        <li>GitHub Pages</li>
                     </ul>
                     <ul class="project-points">
-                        <li>Combines minimal layout choices with motion and interaction details.</li>
-                        <li>Serves as an ongoing showcase of technical and design improvements.</li>
-                        <li>Live site: <a href="index.html">Current portfolio</a></li>
+                        <li>Built with Hugo Extended and the Risotto base16-dark theme.</li>
+                        <li>Deployed automatically to GitHub Pages via GitHub Actions CI/CD.</li>
                     </ul>
                     <div class="project-links">
-                        <a href="index.html">View Live Site</a>
+                        <a href="https://github.com/dimitar-panev/hugo-dptech" target="_blank" rel="noopener noreferrer">View Repository</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-card-body">
+                    <p class="project-kicker">Web Design</p>
+                    <h2>Portfolio Website</h2>
+                    <p class="project-summary">This live portfolio website, designed with a calm minimal aesthetic, light/dark theme switching, and clean responsive typography.</p>
+                    <ul class="project-tags">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript</li>
+                        <li>Minimal UI</li>
+                    </ul>
+                    <ul class="project-points">
+                        <li>Zero-framework static architecture with custom CSS variables for Serene Dawn &amp; Quiet Night themes.</li>
+                        <li>Continuously updated alongside new engineering projects and certifications.</li>
+                    </ul>
+                    <div class="project-links">
+                        <a href="index.html">View Home</a>
                     </div>
                 </div>
             </article>
