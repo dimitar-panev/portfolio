@@ -46,7 +46,6 @@
                         <li>kubernetes</li>
                         <li>helm</li>
                         <li>argocd</li>
-                        <li>sealed-secrets</li>
                         <li>postgresql</li>
                         <li>restic</li>
                         <li>prometheus</li>
@@ -55,7 +54,7 @@
                     </ul>
                     <ul class="project-points">
                         <li>7-step pipeline for encrypted <strong>Restic</strong> repos (read-only <code>--no-lock</code> mounts) and <strong>PostgreSQL</strong> dumps (<code>.dump</code>, <code>.sql</code>, <code>.sql.gz</code>) with SQL-safe row-count checks via a K8s native Postgres sidecar.</li>
-                        <li>Hardened Helm chart (<code>readOnlyRootFilesystem: true</code>, dropped capabilities, ephemeral <code>emptyDir</code>) managed declaratively via <strong>ArgoCD</strong> (<code>selfHeal</code> + <code>prune</code>) and <strong>Sealed Secrets</strong>.</li>
+                        <li>Hardened Helm chart (<code>readOnlyRootFilesystem: true</code>, dropped capabilities, ephemeral <code>emptyDir</code>) managed declaratively via <strong>ArgoCD</strong> (<code>selfHeal</code> + <code>prune</code>).</li>
                         <li>Pushes status, RPO, RTO, and dead-man's-switch timestamps to <strong>Pushgateway</strong> → <strong>Prometheus</strong> → <strong>Grafana</strong> &amp; <strong>Alertmanager</strong>; verified with 30 <code>pytest</code> unit tests in CI.</li>
                     </ul>
                     <div class="project-links">
